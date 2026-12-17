@@ -312,6 +312,10 @@ ul, ol { list-style: none; }
   color: #1B2A4A; /* 濃いネイビー。文字に効果は付けない */
 }
 .mv-catch span { display: block; white-space: nowrap; }
+@media (min-width: 721px) { /* PCはキャッチが3行になるので、サブコピーと重ならない大きさに */
+  .mv-catch { font-size: clamp(24px, 2.3vw, 30px); line-height: 1.45; }
+  .mv-body { margin-top: -16px; }
+}
 /* h1（地域名）はキャッチの上に小さく。キャッチの見た目は変えない */
 .mv-h1 { margin-bottom: 10px; font-size: var(--fs-body); font-weight: 500; letter-spacing: .08em; line-height: 1.6; color: #1B2A4A; }
 /* サブコピー・IBJの行・予約ボタンは写真の下部に */
@@ -774,8 +778,8 @@ ul, ol { list-style: none; }
   <div class="mv-body">
     <h1 class="mv-h1">吹田・北摂の結婚相談所｜IBJ正規加盟店</h1>
     <p class="mv-catch">
-      <span>マッチングの先に、</span>
-      <span>しあわせが続く未来へ。</span>
+      <span>結婚したい。</span>
+      <span>そう思える人との<br>出会いは、ここから。</span>
     </p>
   </div>
   <!-- サブコピー以降は画面の下に -->
