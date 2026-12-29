@@ -20,9 +20,10 @@
   --f-serif: 'Noto Serif JP', 'Yu Mincho', 'Hiragino Mincho ProN', serif;
   --f-latin: 'Cormorant Garamond', 'Times New Roman', serif;
   --gutter: clamp(20px, 6vw, 70px); --fs-title: 26px; --fs-body: 16px;
+  --pink: #E9609A; --font-sans: var(--f-serif); /* 本文もトップページと同じ明朝体に */
 }
 @media (max-width: 590px) { :root { --fs-title: 21px; --fs-body: 14px; } }
-body { padding-top: 0; }
+body { padding-top: 0; font-family: var(--f-serif); }
 .menu-btn { position: fixed; z-index: 60; top: 20px; right: 20px; width: 56px; height: 56px; border-radius: 50%; border: 0; cursor: pointer; background: rgba(255,255,255,.92); box-shadow: 0 4px 18px rgba(46,43,44,.12); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; }
 .menu-btn span { width: 20px; height: 1px; background: var(--ink); transition: transform .3s, opacity .3s; }
 .menu-btn.is-open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
@@ -97,6 +98,15 @@ body { padding-top: 0; }
 .m-btn--line:hover { background: #eafaf0; opacity: 1; transform: translateY(-2px); }
 .m-cta-btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
 .m-cta-note { font-size: 12px; color: var(--text-light); margin-top: 24px; }
+
+/* 画面下のLINEボタン（トップと同じ） */
+.float-cta { position: fixed; z-index: 40; right: 20px; bottom: 20px; display: flex; align-items: center; gap: 12px; background: var(--pink); color: #fff; letter-spacing: .06em; line-height: 1.4; padding: 15px 24px; border-radius: 999px; box-shadow: 0 12px 28px -12px rgba(200, 60, 120, .7); transform: translateY(160%); transition: transform .4s; }
+.float-cta.is-show { transform: none; }
+.float-cta:hover { opacity: 1; background: #D24B85; }
+@media (max-width: 720px) { .float-cta { left: 12px; right: 12px; bottom: 12px; justify-content: center; } }
+.float-cta { font-size: var(--fs-body); }
+
+.m-value-title, .m-rep-name { font-weight: 500; }
 </style>
 </head>
 <body>
@@ -242,15 +252,17 @@ body { padding-top: 0; }
   </div>
 </footer>
 
-<a href="https://lin.ee/VsG7xJk" target="_blank" rel="noopener noreferrer" class="float-line-btn">LINEで無料面談を予約</a>
-
-<div class="float-side-btns mobile-bottom-only">
-  <a href="https://lin.ee/VsG7xJk" target="_blank" rel="noopener noreferrer" class="float-side-btn" style="flex-direction:column; gap:2px; height:60px;"><span style="font-size:10px; opacity:0.85; letter-spacing:0.08em;">簡単1分</span><span>LINEで無料面談を予約</span></a>
-</div>
+<a class="float-cta" id="floatCta" href="https://lin.ee/VsG7xJk" target="_blank" rel="noopener noreferrer"><span>LINEで無料面談を予約</span></a>
 
 <script src="js/common.js"></script>
 <script>
   (function () {
+    var cta = document.getElementById('floatCta');
+    var head = document.getElementById('top');
+    function onScroll() { cta.classList.toggle('is-show', head.getBoundingClientRect().bottom < 0); }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
     var btn = document.getElementById('menuBtn');
     var menu = document.getElementById('menu');
     function setMenu(open) {
