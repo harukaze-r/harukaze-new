@@ -698,6 +698,10 @@ ul, ol { list-style: none; }
 .msg-body { line-height: 2.1; }
 @media (max-width: 720px) { .msg-wrap { grid-template-columns: 1fr; } .msg-photo { width: min(70%, 260px); margin: 0 auto; } }
 .msg-body p + p { margin-top: 1.2em; }
+.msg-body .msg-role { margin-top: 28px; color: var(--ink-mid); font-size: .9em; letter-spacing: .06em; line-height: 1.6; } /* 署名（肩書き＋名前） */
+.msg-body .msg-name { margin-top: 2px; font-size: calc(var(--fs-title) * .8); letter-spacing: .1em; line-height: 1.6; }
+.msg-body .link-more { margin: 24px 0 0; line-height: 1.6; }
+@media (max-width: 720px) { .msg-body .link-more { margin: 28px auto 0; } }
 
 /* ============================================================
    MEETING — 4つの出会い方（PCは4列、タブレットは2列、スマホは縦積み）
@@ -800,6 +804,9 @@ ul, ol { list-style: none; }
     <div class="msg-body rv">
       <p>ハルカゼは、出会うことだけでなく、結婚したあともあなたがあなたらしく笑っていられることを大切にしています。</p>
       <p><span class="mk">「婚活をしてよかった」心からそう思ってもらえる時間</span>になるように、一緒に進みます。</p>
+      <p class="msg-role">代表 マッチングプランナー</p>
+      <p class="msg-name">石神りさ</p>
+      <a class="link-more" href="about.html">MESSAGE</a>
     </div>
     </div>
   </div>
