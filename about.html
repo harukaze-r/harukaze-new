@@ -14,13 +14,34 @@
 <link rel="stylesheet" href="css/common.css">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <style>
-.logo-img { display: inline-flex; align-items: center; }
-.logo-img img { height: 72px; width: auto; display: block; }
-@media (max-width: 480px) { .logo-img img { height: 58px; } }
-@media (min-width: 481px) {
-  .site-nav { height: 84px; }
-  body { padding-top: 84px; }
+/* 上部（ロゴ・メニュー）はトップページ、「出会い方」ページと同じ指定 */
+:root {
+  --ink: #2E2B2C; --rule: #D6D0D2; --accent: #E0719F; --bg-mist: #EAF4FA;
+  --f-serif: 'Noto Serif JP', 'Yu Mincho', 'Hiragino Mincho ProN', serif;
+  --f-latin: 'Cormorant Garamond', 'Times New Roman', serif;
+  --gutter: clamp(20px, 6vw, 70px); --fs-title: 26px; --fs-body: 16px;
 }
+@media (max-width: 590px) { :root { --fs-title: 21px; --fs-body: 14px; } }
+body { padding-top: 0; }
+.menu-btn { position: fixed; z-index: 60; top: 20px; right: 20px; width: 56px; height: 56px; border-radius: 50%; border: 0; cursor: pointer; background: rgba(255,255,255,.92); box-shadow: 0 4px 18px rgba(46,43,44,.12); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; }
+.menu-btn span { width: 20px; height: 1px; background: var(--ink); transition: transform .3s, opacity .3s; }
+.menu-btn.is-open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.menu-btn.is-open span:nth-child(2) { opacity: 0; }
+.menu-btn.is-open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+.menu { position: fixed; inset: 0; z-index: 55; background: rgba(255, 255, 255, .98); display: flex; align-items: center; justify-content: center; padding: 0 var(--gutter); opacity: 0; visibility: hidden; transition: opacity .35s, visibility .35s; overflow-y: auto; }
+.menu.is-open { opacity: 1; visibility: visible; }
+.menu ul { display: grid; gap: 14px; padding: 90px 0 40px; }
+.menu a { display: flex; align-items: baseline; gap: 18px; letter-spacing: .1em; }
+.menu a .en { font-family: var(--f-latin); color: var(--accent); letter-spacing: .12em; width: 110px; flex-shrink: 0; }
+.menu .menu-cta { margin-top: 14px; padding-top: 18px; border-top: 1px solid var(--rule); }
+.menu { font-family: var(--f-serif); font-size: var(--fs-body); line-height: 1.8; color: var(--ink); }
+.menu ul { list-style: none; margin: 0; }
+.pg-head { padding: clamp(20px, 3vw, 32px) 0 0; background: linear-gradient(180deg, var(--bg-mist) 0%, #fff 100%); }
+.pg-head-in { max-width: calc(1100px + var(--gutter) * 2); margin: 0 auto; padding: 0 var(--gutter); }
+.pg-logo { display: inline-block; background: #fff; padding: 6px 10px; border-radius: 4px; }
+.pg-logo img { display: block; height: clamp(58px, 7vw, 84px); width: auto; }
+.pg-title { margin-top: clamp(28px, 4vw, 40px); font-family: var(--f-serif); font-size: calc(var(--fs-title) * 1.15); font-weight: 500; line-height: 1.7; letter-spacing: .12em; text-align: center; color: var(--ink); }
+.pg-title::after { content: ''; display: block; width: 160px; height: 14px; margin: 14px auto 0; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 14'%3E%3Cpath d='M2 9 C 32 1, 58 2, 80 7 S 126 13, 158 5' fill='none' stroke='%23E0719F' stroke-width='1.5' stroke-linecap='round' opacity='.75'/%3E%3C/svg%3E") center / contain no-repeat; }
 
 .m-section { padding: var(--section-py) clamp(20px, 5vw, 48px); }
 .m-section--off { background: var(--bg-off); }
@@ -77,50 +98,38 @@
 .m-cta-btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
 .m-cta-note { font-size: 12px; color: var(--text-light); margin-top: 24px; }
 </style>
-<link rel="stylesheet" href="css/menu.css">
 </head>
 <body>
 
-<nav class="site-nav" id="siteNav">
-  <a href="index.html" class="logo logo-img">
-    <img src="newimages/logo-harukaze-header.jpg" alt="結婚相談所ハルカゼ harukaze">
-  </a>
-  <ul class="nav-links">
-    <li><a href="about.html">メッセージ</a></li>
-    <li><a href="harukaze-lab.html">ハルカゼLAB</a></li>
-    <li><a href="service.html">プラン料金</a></li>
-    <li><a href="index.html#flow">成婚までの流れ</a></li>
-    <li><a href="faq.html">よくある質問</a></li>
-    <li><a href="blog.html">ブログ</a></li>
-    <li><a href="index.html#switch-campaign" class="nav-switch-link">乗り換えのご相談はこちら</a></li>
-    <li><a href="https://lin.ee/VsG7xJk" target="_blank" rel="noopener noreferrer" class="nav-cta">LINEで無料面談を予約</a></li>
-  </ul>
-  <button class="hamburger-btn" id="hamburgerBtn" aria-label="メニューを開く">
-    <span></span><span></span><span></span>
-  </button>
-</nav>
-
-<div class="mobile-nav-overlay hz-menu" id="mobileNavOverlay">
-  <!-- トップページ（index.html）と同じメニュー。見た目は css/menu.css -->
-  <button class="mobile-nav-close" id="mobileNavClose" aria-label="メニューを閉じる"><span></span><span></span></button>
-  <ul class="hz-menu-list">
-    <li><a href="index.html#steps"><span class="en">STEPS</span>婚活の進め方</a></li>
+<button class="menu-btn" id="menuBtn" aria-label="メニューを開く" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+<nav class="menu" id="menu" aria-label="メニュー">
+  <ul>
+    <li><a href="index.html"><span class="en">TOP</span>トップページ</a></li>
+    <li><a href="index.html#message"><span class="en">MESSAGE</span>想い</a></li>
+    <li><a href="meeting/"><span class="en">MEETING</span>出会い方</a></li>
+    <li><a href="index.html#steps"><span class="en">SUPPORT</span>サポート</a></li>
     <li><a href="index.html#lab"><span class="en">LAB</span>ハルカゼLAB</a></li>
     <li><a href="about.html"><span class="en">PROFILE</span>代表紹介</a></li>
-    <li><a href="index.html#course"><span class="en">COURSE</span>料金プラン</a></li>
+    <li><a href="index.html#course"><span class="en">PRICE</span>料金</a></li>
     <li><a href="index.html#flow"><span class="en">FLOW</span>成婚までの流れ</a></li>
-    <li><a href="blog.html"><span class="en">BLOG</span>婚活ノート</a></li>
     <li><a href="index.html#faq"><span class="en">FAQ</span>よくある質問</a></li>
-    <li class="menu-cta"><a href="https://lin.ee/VsG7xJk" target="_blank" rel="noopener noreferrer"><span class="en">RESERVATION</span>LINEで初回無料面談を予約する</a></li>
+    <li hidden><a href="index.html#blog"><span class="en">NOTE</span>婚活ノート</a></li>
+    <li class="menu-cta"><a href="https://lin.ee/VsG7xJk" target="_blank" rel="noopener noreferrer"><span class="en">RESERVATION</span>無料相談を予約する</a></li>
   </ul>
-</div>
+</nav>
+
+<header class="pg-head" id="top">
+  <div class="pg-head-in">
+    <a class="pg-logo" href="index.html"><img src="newimages/logo-harukaze-header.jpg" alt="結婚相談所ハルカゼ harukaze"></a>
+    <h1 class="pg-title">マッチングの、その先へ。</h1>
+  </div>
+</header>
 
 <main>
 
 <!-- OUR THOUGHTS -->
-<section class="m-section m-center">
+<section class="m-section m-center" style="padding-top: clamp(16px, 3vw, 32px);">
   <div class="m-inner--narrow">
-    <h2 class="m-h2" style="padding-top: clamp(64px, 9vw, 96px); font-size: clamp(16px, 2vw, 22px); font-weight: 500;">マッチングの、その先へ。</h2>
     <div class="m-thoughts-text">
       <p>婚活のゴールは、誰かに選ばれることじゃない。<br>あなたを、選ぶこと。</p>
       <p>頑張り方が変われば、行動は結果になる。<br>迷ったことも、行動したことも、ちゃんと出会いに繋がっていく。</p>
@@ -242,16 +251,17 @@
 <script src="js/common.js"></script>
 <script>
   (function () {
-    var btn = document.getElementById('hamburgerBtn');
-    var ovl = document.getElementById('mobileNavOverlay');
-    var closeBtn = document.getElementById('mobileNavClose');
-    function openNav() { ovl.classList.add('open'); btn.classList.add('open'); document.body.style.overflow = 'hidden'; }
-    function closeNav() { ovl.classList.remove('open'); btn.classList.remove('open'); document.body.style.overflow = ''; }
-    if (btn && ovl) {
-      btn.addEventListener('click', function () { ovl.classList.contains('open') ? closeNav() : openNav(); });
-      if (closeBtn) closeBtn.addEventListener('click', closeNav);
-      ovl.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', closeNav); });
+    var btn = document.getElementById('menuBtn');
+    var menu = document.getElementById('menu');
+    function setMenu(open) {
+      menu.classList.toggle('is-open', open);
+      btn.classList.toggle('is-open', open);
+      btn.setAttribute('aria-expanded', open);
+      btn.setAttribute('aria-label', open ? 'メニューを閉じる' : 'メニューを開く');
+      document.body.style.overflow = open ? 'hidden' : '';
     }
+    btn.addEventListener('click', function () { setMenu(!menu.classList.contains('is-open')); });
+    menu.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { setMenu(false); }); });
   })();
 </script>
 </body>
