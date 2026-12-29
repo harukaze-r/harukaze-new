@@ -470,16 +470,7 @@ ul, ol { list-style: none; }
 /* ============================================================
    PROFILE — 代表写真＋見出し＋短い文章＋名前、その下に経験のリスト
    ============================================================ */
-.pf { display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: clamp(28px, 5vw, 64px); align-items: center; margin-top: clamp(36px, 5vw, 56px); }
-.pf .ph { aspect-ratio: 1; border-radius: 50%; }
 .am-title { font-size: var(--fs-title); font-weight: 500; line-height: 1.6; letter-spacing: .05em; }
-.pf-msg { margin-top: 0; line-height: 1.9; }
-.pf-name { margin-top: 24px; font-size: calc(var(--fs-title) * .8); letter-spacing: .1em; }
-.pf-role { color: var(--ink-mid); font-size: .9em; letter-spacing: .06em; }
-.exp { max-width: 860px; margin-top: clamp(44px, 6vw, 64px); }
-.exp-text { margin-top: 18px; line-height: 1.9; }
-.exp-ttl { padding-bottom: 14px; border-bottom: 1px solid var(--rule); font-weight: 500; letter-spacing: .08em; color: var(--accent-deep); }
-@media (max-width: 640px) { .pf { grid-template-columns: 1fr; gap: 24px; } .pf .ph { width: 173px; } }
 
 /* ============================================================
    COURSE — 白いカード + 表組み（参考サイトの料金プランの組み方）
@@ -751,7 +742,7 @@ ul, ol { list-style: none; }
     <li><a href="#meeting"><span class="en">MEETING</span>出会い方</a></li>
     <li><a href="#steps"><span class="en">SUPPORT</span>サポート</a></li>
     <li><a href="#lab"><span class="en">LAB</span>ハルカゼLAB</a></li>
-    <li><a href="#profile"><span class="en">PROFILE</span>代表紹介</a></li>
+    <li><a href="about.html"><span class="en">PROFILE</span>代表紹介</a></li>
     <li><a href="#course"><span class="en">PRICE</span>料金</a></li>
     <li><a href="#flow"><span class="en">FLOW</span>成婚までの流れ</a></li>
     <li><a href="#faq"><span class="en">FAQ</span>よくある質問</a></li>
@@ -1101,29 +1092,8 @@ ul, ol { list-style: none; }
   </div>
 </section>
 
-<!-- ============================== 9. 代表紹介 ============================== -->
-<section class="sec" id="profile">
-  <div class="inner">
-    <h2 class="head-ja head-ja--wave rv">代表紹介</h2>
-    <div class="pf rv">
-      <div class="ph"><img src="newimages/ishigami-risa-3.jpeg" alt="吹田の結婚相談所ハルカゼ 代表 石神りさ" loading="lazy"></div>
-      <div>
-        <p class="pf-msg">婚活は、楽しいことばかりじゃない。<br>うまくいかない日も、迷う日もある。<br>それでも最後に<span class="mk">「婚活してよかった」と心から思えるように。</span>成婚のその先まで、ハルカゼが一緒に進みます。</p>
-        <p class="pf-name">石神りさ</p>
-        <p class="pf-role">マッチングプランナー／ハルカゼ代表／3児の母</p>
-      </div>
-    </div>
-    <div class="exp rv">
-      <h3 class="exp-ttl">これまでの経験を、あなたのサポートに</h3>
-      <p class="exp-text">金融機関の窓口からキャリアをスタート、ベンチャー企業の法人営業、プライム市場上場の経営コンサルティング会社での経営者サポート、ライフワークとして、場作りワークショップの開催と、コーチングの学び。プライベートでは、3児の母として結婚生活や子育てのリアルから、恋愛と結婚で大きく変わった気づきや学びもお伝えしています。</p>
-      <!-- 代表のメッセージのページができたら、リンク先を差し替え -->
-      <a class="link-more" href="#">メッセージ</a>
-    </div>
-  </div>
-</section>
-
 <!-- ============================== 10. 料金 ============================== -->
-<section class="sec sec--mist" id="course">
+<section class="sec" id="course">
   <div class="inner">
     <h2 class="head-ja head-ja--wave rv">料金</h2>
     <p class="course-note rv">金額はすべて税込です。<br>どのプランも、お見合い料は無料です。</p>
@@ -1242,7 +1212,7 @@ ul, ol { list-style: none; }
 </section>
 
 <!-- ============================== 11. 成婚までの流れ ============================== -->
-<section class="sec" id="flow">
+<section class="sec sec--mist" id="flow">
   <div class="inner">
     <h2 class="head-ja head-ja--wave rv">成婚までの5ステップ</h2>
     <ol class="flow">
@@ -1288,7 +1258,7 @@ ul, ol { list-style: none; }
 </section>
 
 <!-- ============================== 12. よくある質問 ============================== -->
-<section class="sec sec--mist" id="faq">
+<section class="sec" id="faq">
   <div class="inner">
     <h2 class="head-ja head-ja--wave rv">よくある質問</h2>
     <div class="faq-list rv">
@@ -1381,7 +1351,7 @@ ul, ol { list-style: none; }
         <a href="#steps">サポート内容</a>
         <a href="harukaze-lab.html">ハルカゼLAB</a>
         <a href="#change">ハルカゼで起きる変化</a>
-        <a href="#profile">代表紹介</a>
+        <a href="about.html">代表紹介</a>
         <a href="#course">料金</a>
         <a href="#flow">成婚までの流れ</a>
         <a href="#faq">よくある質問</a>
